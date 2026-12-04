@@ -1,0 +1,154 @@
+/* Chocolate Design brand layer
+ * This file contains presentation-only customizations.
+ * Product, cart, checkout, shipping, inventory and order data remain Salla-owned.
+ */
+:root {
+  --cd-cocoa: #23140e;
+  --cd-cocoa-soft: #3a2118;
+  --cd-gold: #c29243;
+  --cd-gold-light: #e6c27a;
+  --cd-copper: #9a5b4b;
+  --cd-cream: #faf6f0;
+  --cd-cream-deep: #f2e8db;
+  --cd-ink: #241a17;
+  --cd-muted: #75655e;
+  --cd-radius: 1.125rem;
+  --cd-shadow: 0 18px 45px rgba(35, 20, 14, 0.11);
+}
+
+html,
+body {
+  background: var(--cd-cream);
+  color: var(--cd-ink);
+}
+
+body {
+  font-family: var(--font-main), "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+.app-inner {
+  background: var(--cd-cream);
+}
+
+/* A quiet chocolate canvas for all storefront sections. */
+.s-block,
+.home-block,
+.product-list-container,
+.page-content {
+  color: var(--cd-ink);
+}
+
+/* Header and navigation */
+.site-header,
+.header-wrapper,
+header {
+  --tw-bg-opacity: 1;
+}
+
+.header-wrapper {
+  background: var(--cd-cocoa);
+  color: #fffaf4;
+  box-shadow: 0 8px 28px rgba(35, 20, 14, 0.16);
+}
+
+.header-wrapper a,
+.header-wrapper button,
+.header-wrapper [role="button"] {
+  color: inherit;
+}
+
+/* Brand-colored interactive controls, without changing Salla behavior. */
+button.s-button-primary,
+.s-button-primary,
+button[type="submit"] {
+  background: var(--cd-cocoa);
+  border-color: var(--cd-cocoa);
+  border-radius: 999px;
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+button.s-button-primary:hover,
+.s-button-primary:hover,
+button[type="submit"]:hover {
+  background: var(--cd-cocoa-soft);
+  box-shadow: 0 10px 22px rgba(35, 20, 14, 0.17);
+  transform: translateY(-1px);
+}
+
+/* Product cards: warm surface, restrained borders, no data changes. */
+.product-card,
+.s-product-card,
+.product-item {
+  border-radius: var(--cd-radius);
+  border-color: rgba(154, 91, 75, 0.16);
+  background: #fffdfb;
+  box-shadow: 0 7px 24px rgba(35, 20, 14, 0.06);
+  overflow: hidden;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.product-card:hover,
+.s-product-card:hover,
+.product-item:hover {
+  box-shadow: var(--cd-shadow);
+  transform: translateY(-3px);
+}
+
+.product-card .price,
+.s-product-card .price,
+.product-item .price {
+  color: var(--cd-copper);
+}
+
+/* Hero and promotional blocks */
+.home-block .swiper,
+.home-block .s-slider,
+.home-block .banner,
+.home-block [class*="banner"] {
+  border-radius: var(--cd-radius);
+  overflow: hidden;
+}
+
+.home-block h1,
+.home-block h2,
+.home-block h3,
+.product-page h1,
+.page-content h1 {
+  color: var(--cd-cocoa);
+}
+
+/* Gold accent used sparingly for labels and separators. */
+.cd-accent,
+.section-title::after {
+  background: var(--cd-gold);
+}
+
+/* Footer */
+.footer-wrapper,
+footer {
+  background: var(--cd-cocoa);
+  color: #f8eee4;
+}
+
+.footer-wrapper a,
+footer a {
+  color: #f8eee4;
+}
+
+/* RTL spacing and accessibility */
+[dir="rtl"] .product-card,
+[dir="rtl"] .s-product-card,
+[dir="rtl"] .product-item {
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
